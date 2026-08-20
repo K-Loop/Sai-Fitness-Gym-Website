@@ -90,20 +90,23 @@ export default function AdminSidebar({ activeTab, setActiveTab, adminUser, onLog
       </nav>
 
       {/* Admin User Footer */}
-      <div className="p-4 border-t border-white/5 bg-white/[0.02] flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full border border-[#22C55E]/30 bg-[#22C55E]/10 overflow-hidden flex items-center justify-center font-bold text-[#22C55E] text-xs uppercase shrink-0">
-          {adminUser?.name?.substring(0, 1) || 'A'}
+      <div className="p-4 border-t border-white/5 bg-white/[0.02] flex flex-col gap-2.5">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full border border-[#22C55E]/30 bg-[#22C55E]/10 overflow-hidden flex items-center justify-center font-bold text-[#22C55E] text-xs uppercase shrink-0">
+            {adminUser?.name?.substring(0, 1) || 'A'}
+          </div>
+          <div className="text-left flex-grow overflow-hidden">
+            <h4 className="font-sans text-xs font-semibold text-white truncate">{adminUser?.name || 'Admin'}</h4>
+            <span className="font-sans text-[9px] tracking-[0.2em] uppercase text-[#22C55E]/70 font-bold">{adminUser?.role || 'Administrator'}</span>
+          </div>
         </div>
-        <div className="text-left flex-grow overflow-hidden">
-          <h4 className="font-sans text-xs font-semibold text-white truncate">{adminUser?.name || 'Admin'}</h4>
-          <span className="font-sans text-[9px] tracking-[0.2em] uppercase text-[#22C55E]/70 font-bold">{adminUser?.role || 'System'}</span>
-        </div>
+
         <button
           onClick={onLogout}
-          className="text-white/30 hover:text-red-400 p-1.5 cursor-pointer transition-colors rounded-lg hover:bg-red-500/10"
-          title="Logout"
+          className="w-full py-2 px-3 text-[11px] font-sans font-bold uppercase tracking-wider text-white/60 hover:text-white bg-white/5 hover:bg-[#22C55E]/20 hover:text-[#22C55E] border border-white/10 rounded-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="w-3.5 h-3.5" />
+          ← Back to Website
         </button>
       </div>
     </aside>

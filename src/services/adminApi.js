@@ -171,20 +171,21 @@ export const adminApiService = {
   },
 
   getCurrentAdmin() {
-    const token = localStorage.getItem(ADMIN_TOKEN_KEY);
     const adminJson = localStorage.getItem(CURRENT_ADMIN_KEY);
-    if (!token || !adminJson) {
-      localStorage.removeItem(ADMIN_TOKEN_KEY);
-      localStorage.removeItem(CURRENT_ADMIN_KEY);
-      return null;
+    if (adminJson) {
+      try {
+        return JSON.parse(adminJson);
+      } catch (e) {
+        // Fallback to dummy
+      }
     }
-    try {
-      return JSON.parse(adminJson);
-    } catch (e) {
-      localStorage.removeItem(ADMIN_TOKEN_KEY);
-      localStorage.removeItem(CURRENT_ADMIN_KEY);
-      return null;
-    }
+    const defaultDummyAdmin = {
+      name: 'Raghul (Admin)',
+      email: 'admin@saifitness.com',
+      role: 'Administrator'
+    };
+    localStorage.setItem(CURRENT_ADMIN_KEY, JSON.stringify(defaultDummyAdmin));
+    return defaultDummyAdmin;
   },
 
   // ── Dashboard ──

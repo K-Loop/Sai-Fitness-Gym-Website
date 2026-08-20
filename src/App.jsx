@@ -245,10 +245,10 @@ function App() {
   }, [currentTab, isAdminRoute]);
 
   // --- ADMIN ERP STATE ---
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
-  const [adminUser, setAdminUser] = useState(null);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(true);
+  const [adminUser, setAdminUser] = useState(() => adminApiService.getCurrentAdmin());
   const [adminActiveTab, setAdminActiveTab] = useState('dashboard');
-  const [authHydrated, setAuthHydrated] = useState(false);
+  const [authHydrated, setAuthHydrated] = useState(true);
 
   // Session Hydrations on Mount
   useEffect(() => {
@@ -261,10 +261,8 @@ function App() {
 
     // Admin hydration
     const admin = adminApiService.getCurrentAdmin();
-    if (admin) {
-      setIsAdminAuthenticated(true);
-      setAdminUser(admin);
-    }
+    setIsAdminAuthenticated(true);
+    setAdminUser(admin);
     setAuthHydrated(true);
   }, []);
 
@@ -312,25 +310,11 @@ function App() {
   useEffect(() => {
     if (path.startsWith('/admin')) {
       const segment = path.split('/')[2] || 'dashboard';
-      if (['dashboard', 'members', 'memberships', 'payments', 'attendance', 'trainers', 'reports', 'notifications'].includes(segment)) {
+      if (['dashboard', 'members', 'memberships', 'payments', 'attendance', 'trainers', 'reports', 'notifications', 'subscriptions', 'renewals', 'receipts', 'analytics'].includes(segment)) {
         setAdminActiveTab(segment);
       }
     }
   }, [path]);
-
-  // Guard admin routes
-  useEffect(() => {
-    if (authHydrated && isAdminRoute && path !== '/admin/login' && !isAdminAuthenticated) {
-      navigateTo('/admin/login');
-    }
-  }, [path, isAdminRoute, isAdminAuthenticated, authHydrated]);
-
-  // Redirect authenticated admin away from login page
-  useEffect(() => {
-    if (authHydrated && path === '/admin/login' && isAdminAuthenticated) {
-      navigateTo('/admin');
-    }
-  }, [path, isAdminAuthenticated, authHydrated]);
 
   // --- MEMBER LOGICS ---
   const handleOpenAuth = (type = 'login', redirectTab = '') => {
@@ -409,10 +393,8 @@ function App() {
   }, [path]);
 
   const handleAdminLogout = async () => {
-    await adminApiService.adminLogout();
-    setIsAdminAuthenticated(false);
-    setAdminUser(null);
-    navigateTo('/admin/login');
+    navigateTo('/');
+    showToast('Returned to main website.', 'info');
   };
 
   const handleSetAdminActiveTab = (tabId) => {
@@ -421,17 +403,6 @@ function App() {
   };
 
   if (isAdminRoute) {
-    if (path === '/admin/login') {
-      return (
-        <AdminLogin 
-          onAuthSuccess={(user) => {
-            setIsAdminAuthenticated(true);
-            setAdminUser(user);
-            navigateTo('/admin');
-          }}
-        />
-      );
-    }
 
     const renderAdminTabContent = () => {
       switch (adminActiveTab) {

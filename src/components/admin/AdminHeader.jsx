@@ -166,7 +166,7 @@ export default function AdminHeader({ adminUser, onLogout, onNavigateToTab }) {
                     className="w-full px-4 py-2.5 text-xs text-red-400 hover:bg-red-500/10 flex items-center gap-2 cursor-pointer transition-colors font-semibold"
                   >
                     <LogOut className="w-3.5 h-3.5" />
-                    Logout ERP
+                    Exit to Website
                   </button>
                 </li>
               </ul>
