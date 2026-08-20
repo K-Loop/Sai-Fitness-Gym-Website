@@ -95,20 +95,12 @@ export default function Footer({ isAuthenticated, setCurrentTab, onLogout }) {
               </>
             )}
             <li className="pt-2 border-t border-white/5">
-              <a
-                href="/admin"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onNavigateTo) {
-                    onNavigateTo('/admin');
-                  } else {
-                    window.location.href = '/admin';
-                  }
-                }}
+              <button
+                onClick={() => { window.location.href = '/admin'; }}
                 className="font-sans text-xs text-[#22C55E] hover:underline transition-colors tracking-wide font-bold block text-left uppercase cursor-pointer"
               >
                 Admin ERP Command →
-              </a>
+              </button>
             </li>
           </ul>
         </div>
